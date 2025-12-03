@@ -1,0 +1,32 @@
+aula 1 - conceito
+
+começa no minuto 
+
+rancher desktop é uma opção ao docker desktop
+
+
+
+-------------------------------------
+aula 2
+
+kibernetes é um orquestrador de container.
+
+instalar 
+-kubectl (https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/)
+-k3d (https://k3d.io/stable/#releases)
+
+minuto 45 = Pra executar kubernetes, o container tem que estar pronto. 
+
+minuto 49 = deleta pod
+
+minuto 50 = cria replica set
+replicaset ele nao faz deploy nos pods, apenas nos que forem deletados após o ajuste no codigo.
+
+deployment , replicaset e pod um depende do outro.
+minuto 1:07 = deployment atualiza todos os pods com o ajuste no codigo, criando assim versões do replicaset, para possivel rollback.
+
+k3d cluster create --servers 3 --agents 3 -p "8080:30000@loadbalancer"  = cria com acesso ao container com a porta externa
+
+kubectl apply -f deployment.yaml && kubectl get pod --watch = atualiza o deployment e mostra a atualização
+
+kubectl rollout undo deployment meu-deployment && watch 'kubectl get pod' = fazer o rollback do container
